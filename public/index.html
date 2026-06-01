@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Event Schedule</title>
+    <!-- Inlined CSS will go here -->
+    <style>body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1em 0;
+    text-align: center;
+}
+
+main {
+    padding: 20px;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-section {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#categorySearch {
+    width: 80%;
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.schedule-item {
+    background-color: #e9e9e9;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #007bff;
+}
+
+.schedule-item.lunch {
+    background-color: #ffe0b2;
+    border-left: 5px solid #ff9800;
+}
+
+.schedule-item.hidden {
+    display: none;
+}
+
+.time {
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 5px;
+}
+
+.schedule-item.lunch .time {
+    color: #ff9800;
+}
+
+h2 {
+    margin-top: 0;
+    color: #0056b3;
+}
+
+.speaker {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.category {
+    font-size: 0.9em;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+.category span {
+    background-color: #e7f3ff;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-right: 5px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: #fff;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>Tech Event 2026</h1>
+        <p>A day of insightful technical talks.</p>
+    </p>
+
+    <main>
+        <section class="search-section">
+            <input type="text" id="categorySearch" placeholder="Search by category...">
+        </section>
+
+        <section class="schedule" id="schedule">
+            <!-- Schedule will be dynamically inserted here -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Event. All rights reserved.</p>
+    </footer>
+
+    <!-- Inlined JavaScript will go here -->
+    <script>window.talksData = [{"id":"talk1","title":"The Future of AI in Software Development","speakers":["Dr. Anya Sharma"],"category":["Artificial Intelligence","Software Engineering"],"duration":60,"description":"Explore how AI is revolutionizing the software development lifecycle, from automated code generation to intelligent debugging tools."},{"id":"talk2","title":"Mastering Modern CSS Layouts","speakers":["Ben Carter","Chloe Green"],"category":["Web Development","Frontend"],"duration":60,"description":"A deep dive into Flexbox and CSS Grid for creating responsive and dynamic web interfaces."},{"id":"talk3","title":"Node.js Performance Tuning for Large-Scale Applications","speakers":["David Lee"],"category":["Backend","Performance Optimization"],"duration":60,"description":"Learn advanced techniques to optimize your Node.js applications for high concurrency and low latency."},{"id":"talk4","title":"Introduction to Quantum Computing","speakers":["Dr. Emily White","Frank Black"],"category":["Quantum Computing","Future Tech"],"duration":60,"description":"An accessible introduction to the principles of quantum mechanics and their application in computing."},{"id":"talk5","title":"Building Secure APIs with Express.js","speakers":["Grace Hopper"],"category":["Cybersecurity","Backend","Web Development"],"duration":60,"description":"Best practices for designing and implementing secure RESTful APIs using the Express.js framework."},{"id":"talk6","title":"Demystifying Cloud Native Architectures","speakers":["Henry Wilson"],"category":["Cloud Computing","Architecture"],"duration":60,"description":"Understand the core concepts of cloud-native development, including microservices, containers, and orchestration."}];
+document.addEventListener('DOMContentLoaded', () => {
+    // talksData will be populated by the Node.js script
+    const talksData = window.talksData; 
+    const scheduleContainer = document.getElementById('schedule');
+    const categorySearchInput = document.getElementById('categorySearch');
+
+    function formatTime(date) {
+        const hours = date.getHours().toString().padStart(2, '0');
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        return `${hours}:${minutes}`;
+    }
+
+    function renderSchedule(filterCategory = '') {
+        scheduleContainer.innerHTML = ''; // Clear existing schedule
+
+        let currentTime = new Date();
+        currentTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+        let talkIndex = 0;
+        let lunchBreakInserted = false;
+        const events = [];
+
+        // Pre-calculate all event timings
+        for (let i = 0; i < talksData.length + 1; i++) { // +1 for the lunch break
+            if (i === 2 && !lunchBreakInserted) { // Insert lunch after the second talk
+                events.push({
+                    type: 'lunch',
+                    startTime: new Date(currentTime),
+                    endTime: new Date(currentTime.getTime() + 60 * 60 * 1000) // 1 hour lunch
+                });
+                currentTime.setTime(currentTime.getTime() + 60 * 60 * 1000); // Advance time by 1 hour
+                lunchBreakInserted = true;
+            }
+
+            if (talkIndex < talksData.length) {
+                events.push({
+                    type: 'talk',
+                    data: talksData[talkIndex],
+                    startTime: new Date(currentTime),
+                    endTime: new Date(currentTime.getTime() + talksData[talkIndex].duration * 60 * 1000)
+                });
+                currentTime.setTime(currentTime.getTime() + talksData[talkIndex].duration * 60 * 1000); // Advance time by talk duration
+                talkIndex++;
+            }
+
+            // Add transition time if it's not the last talk/event
+            if (i < talksData.length + (lunchBreakInserted ? 0 : 1) -1 ) { // Adjust for lunch break
+                 currentTime.setTime(currentTime.getTime() + 10 * 60 * 1000); // 10 minutes transition
+            }
+        }
+        
+        // Corrected loop for rendering. Iterate through talksData to build the schedule.
+        talkIndex = 0;
+        currentTime = new Date();
+        currentTime.setHours(10, 0, 0, 0); // Reset for rendering
+
+
+        for (let i = 0; i < talksData.length; i++) {
+            const talk = talksData[i];
+
+            if (i === 2) { // Insert lunch after the second talk
+                const lunchStartTime = formatTime(currentTime);
+                currentTime.setTime(currentTime.getTime() + 60 * 60 * 1000); // 1 hour lunch
+                const lunchEndTime = formatTime(currentTime);
+                scheduleContainer.innerHTML += `
+                    <div class="schedule-item lunch">
+                        <div class="time">${lunchStartTime} - ${lunchEndTime}</div>
+                        <h2>Lunch Break</h2>
+                        <p>Enjoy a delicious lunch!</p>
+                    </div>
+                `;
+                currentTime.setTime(currentTime.getTime() + 10 * 60 * 1000); // 10 minutes transition after lunch
+            }
+
+            const talkStartTime = formatTime(currentTime);
+            currentTime.setTime(currentTime.getTime() + talk.duration * 60 * 1000);
+            const talkEndTime = formatTime(currentTime);
+
+            // Check if talk should be hidden
+            const categories = talk.category.map(cat => cat.toLowerCase());
+            const isHidden = filterCategory && !categories.includes(filterCategory.toLowerCase());
+
+            scheduleContainer.innerHTML += `
+                <div class="schedule-item ${isHidden ? 'hidden' : ''}" data-categories="${categories.join(',')}">
+                    <div class="time">${talkStartTime} - ${talkEndTime}</div>
+                    <h2>${talk.title}</h2>
+                    <p class="speaker">Speaker(s): ${talk.speakers.join(', ')}</p>
+                    <p class="category">
+                        ${talk.category.map(cat => `<span>${cat}</span>`).join('')}
+                    </p>
+                    <p>${talk.description}</p>
+                </div>
+            `;
+            // Add transition after talk if it's not the last talk
+            if (i < talksData.length -1) {
+                currentTime.setTime(currentTime.getTime() + 10 * 60 * 1000); // 10 minutes transition
+            }
+        }
+    }
+
+
+    categorySearchInput.addEventListener('input', (event) => {
+        const searchTerm = event.target.value.trim();
+        const talkItems = scheduleContainer.querySelectorAll('.schedule-item');
+
+        talkItems.forEach(item => {
+            if (item.classList.contains('lunch')) return; // Don't filter lunch
+            const categories = item.dataset.categories.split(',').map(cat => cat.trim().toLowerCase());
+            if (searchTerm === '' || categories.some(cat => cat.includes(searchTerm.toLowerCase()))) {
+                item.classList.remove('hidden');
+            } else {
+                item.classList.add('hidden');
+            }
+        });
+    });
+
+    // Initial render of the schedule
+    renderSchedule();
+});</script>
+</body>
+</html>

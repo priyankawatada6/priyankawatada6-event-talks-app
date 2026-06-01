@@ -1,0 +1,13 @@
+{
+  "name": "event-website-generator",
+  "version": "1.0.0",
+  "description": "Generates a static website for a 1-day event with technical talks.",
+  "main": "generate-site.js",
+  "scripts": {
+    "build": "node generate-site.js",
+    "start": "node generate-site.js && python3 -m http.server --directory public 8000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

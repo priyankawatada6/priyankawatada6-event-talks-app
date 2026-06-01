@@ -1,0 +1,48 @@
+[
+  {
+    "id": "talk1",
+    "title": "The Future of AI in Software Development",
+    "speakers": ["Dr. Anya Sharma"],
+    "category": ["Artificial Intelligence", "Software Engineering"],
+    "duration": 60,
+    "description": "Explore how AI is revolutionizing the software development lifecycle, from automated code generation to intelligent debugging tools."
+  },
+  {
+    "id": "talk2",
+    "title": "Mastering Modern CSS Layouts",
+    "speakers": ["Ben Carter", "Chloe Green"],
+    "category": ["Web Development", "Frontend"],
+    "duration": 60,
+    "description": "A deep dive into Flexbox and CSS Grid for creating responsive and dynamic web interfaces."
+  },
+  {
+    "id": "talk3",
+    "title": "Node.js Performance Tuning for Large-Scale Applications",
+    "speakers": ["David Lee"],
+    "category": ["Backend", "Performance Optimization"],
+    "duration": 60,
+    "description": "Learn advanced techniques to optimize your Node.js applications for high concurrency and low latency."
+  },
+  {
+    "id": "talk4",
+    "title": "Introduction to Quantum Computing",
+    "speakers": ["Dr. Emily White", "Frank Black"],
+    "category": ["Quantum Computing", "Future Tech"],
+    "duration": 60,
+    "description": "An accessible introduction to the principles of quantum mechanics and their application in computing."
+  },
+  {
+    "id": "talk5",
+    "title": "Building Secure APIs with Express.js",
+    "speakers": ["Grace Hopper"],
+    "category": ["Cybersecurity", "Backend", "Web Development"],
+    "duration": 60,
+    "description": "Best practices for designing and implementing secure RESTful APIs using the Express.js framework."
+  },
+  {
+    "id": "talk6",
+    "title": "Demystifying Cloud Native Architectures",
+    "speakers": ["Henry Wilson"],
+    "category": ["Cloud Computing", "Architecture"],"duration": 60,"description": "Understand the core concepts of cloud-native development, including microservices, containers, and orchestration."
+  }
+]

@@ -1,0 +1,17 @@
+# Node.js
+node_modules/
+
+# Generated files
+public/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS
+.DS_Store
+.vscode/
+*.swp
+.idea/
